@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Snake Game - A retro-modern browser game built with PyScript">
+    <title>Neon Snake - Python Game</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+
+    <!-- PyScript CDN -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="title-neon">Neon</span>
+                <span class="title-snake">Snake</span>
+            </h1>
+            <p class="subtitle">Built with Python & PyScript</p>
+        </header>
+
+        <main class="game-container">
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">High Score</div>
+                    <div class="stat-value" id="highScore">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Speed</div>
+                    <div class="stat-value" id="speed">1.0x</div>
+                </div>
+            </div>
+
+            <div class="game-wrapper">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+                <!-- Welcome Screen -->
+                <div class="overlay" id="welcomeScreen">
+                    <div class="overlay-content">
+                        <h2 class="overlay-title">Welcome to Neon Snake!</h2>
+                        <div class="instructions">
+                            <p><strong>How to Play:</strong></p>
+                            <ul>
+                                <li>Use <kbd>Arrow Keys</kbd> or <kbd>WASD</kbd> to move</li>
+                                <li>Collect glowing food to grow longer</li>
+                                <li>Avoid hitting walls or yourself</li>
+                                <li>Speed increases as you score!</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" id="startBtn">Start Game</button>
+                    </div>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div class="overlay hidden" id="gameOverScreen">
+                    <div class="overlay-content">
+                        <h2 class="overlay-title game-over">Game Over!</h2>
+                        <div class="final-score">
+                            <div class="final-score-label">Final Score</div>
+                            <div class="final-score-value" id="finalScore">0</div>
+                        </div>
+                        <button class="btn btn-primary" id="restartBtn">Play Again</button>
+                    </div>
+                </div>
+
+                <!-- Pause Screen -->
+                <div class="overlay hidden" id="pauseScreen">
+                    <div class="overlay-content">
+                        <h2 class="overlay-title">Paused</h2>
+                        <p class="pause-text">Press <kbd>Space</kbd> or <kbd>P</kbd> to resume</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-hint">
+                <div class="control-group">
+                    <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+                    <span>or</span>
+                    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                    <span class="control-label">Move</span>
+                </div>
+                <div class="control-group">
+                    <kbd>Space</kbd><kbd>P</kbd>
+                    <span class="control-label">Pause</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Made with Python & PyScript • © 2026</p>
+        </footer>
+    </div>
+
+    <!-- PyScript Configuration -->
+    <script type="py" src="./main.py" config='{"packages": []}'></script>
+</body>
+
+</html>
